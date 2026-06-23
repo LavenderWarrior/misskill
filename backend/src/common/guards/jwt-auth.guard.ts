@@ -29,7 +29,7 @@ export class JwtAuthGuard implements CanActivate {
     const request = context.switchToHttp().getRequest<Request>();
 
     // 开发环境跳过认证
-    if (this.configService.get<string>('NODE_ENV') === 'development') {
+    if (this.configService.get<string>('NODE_ENV', 'development') === 'development') {
       const token = this.extractToken(request);
       if (!token) {
         (request as Request & { user: JwtPayload }).user = DEV_USER;
